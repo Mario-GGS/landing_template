@@ -1,0 +1,40 @@
+---
+import Header from "../components/sections/Header.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import TrustBar from "../components/sections/TrustBar.astro";
+import ServicesSection from "../components/sections/ServicesSection.astro";
+import AboutSection from "../components/sections/AboutSection.astro";
+import ProcessSection from "../components/sections/ProcessSection.astro";
+import TestimonialsSection from "../components/sections/TestimonialsSection.astro";
+import FAQSection from "../components/sections/FAQSection.astro";
+import CTASection from "../components/sections/CTASection.astro";
+import ContactSection from "../components/sections/ContactSection.astro";
+import Footer from "../components/sections/Footer.astro";
+import { accountingFirmConfig as config } from "../config/business/accounting-firm";
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/global.css";
+---
+
+<MainLayout
+  title={config.site.metaTitle}
+  description={config.site.metaDescription}
+  lang={config.site.language}
+>
+  <div
+    style={`--color-bg:${config.theme.colors.bg};--color-surface:${config.theme.colors.surface};--color-surface-strong:${config.theme.colors.surfaceStrong};--color-text:${config.theme.colors.text};--color-text-muted:${config.theme.colors.textMuted};--color-brand:${config.theme.colors.brand};--color-brand-strong:color-mix(in srgb, ${config.theme.colors.brand} 88%, black);--color-accent:${config.theme.colors.accent};--color-border:${config.theme.colors.border};--color-highlight:${config.theme.colors.highlight};--font-heading:${config.theme.fonts.heading};--font-body:${config.theme.fonts.body};`}
+  >
+    <Header config={config} />
+    <main id="contenido">
+      <HeroSection config={config} />
+      <TrustBar config={config} />
+      <ServicesSection config={config} />
+      <AboutSection config={config} />
+      <ProcessSection config={config} />
+      <TestimonialsSection config={config} />
+      <FAQSection config={config} />
+      <CTASection config={config} />
+      <ContactSection config={config} />
+    </main>
+    <Footer config={config} />
+  </div>
+</MainLayout>

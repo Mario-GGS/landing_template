@@ -1,0 +1,45 @@
+---
+import Container from "../ui/Container.astro";
+import type { LandingConfig } from "../../types/landing";
+
+interface Props {
+  config: LandingConfig;
+}
+
+const { config } = Astro.props as Props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)] py-10">
+  <Container size="wide">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
+      <div class="max-w-sm space-y-4">
+        <p class="font-heading text-3xl leading-none text-[color:var(--color-brand)]">{config.site.businessName}</p>
+        <p class="text-sm leading-7 text-[color:var(--color-text-muted)]">{config.footer.shortDescription}</p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-[color:var(--color-brand)]">Explora</p>
+        <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
+          {config.footer.links.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-[color:var(--color-brand)]">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-[color:var(--color-brand)]">Legal</p>
+        <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
+          {config.footer.legalLinks.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-[color:var(--color-brand)]">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 border-t border-[color:var(--color-border)] pt-6 text-sm text-[color:var(--color-text-muted)]">
+      © {year} {config.site.legalName ?? config.site.businessName}. Todos los derechos reservados.
+    </div>
+  </Container>
+</footer>

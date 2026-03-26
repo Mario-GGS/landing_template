@@ -1,0 +1,29 @@
+---
+import type { CTA } from "../../types/landing";
+
+interface Props extends CTA {
+  variant?: "primary" | "secondary" | "text";
+  class?: string;
+}
+
+const { label, href, variant = "primary", class: className = "" } = Astro.props as Props;
+
+const variants = {
+  primary:
+    "bg-[color:var(--color-brand)] text-white shadow-[var(--shadow-soft)] hover:bg-[color:var(--color-brand-strong)]",
+  secondary:
+    "border border-[color:var(--color-border)] bg-white/70 text-[color:var(--color-brand)] hover:border-[color:var(--color-brand)] hover:bg-white",
+  text: "text-[color:var(--color-brand)] underline-offset-4 hover:underline"
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]",
+    variants[variant],
+    className
+  ]}
+>
+  {label}
+</a>

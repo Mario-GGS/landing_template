@@ -1,0 +1,112 @@
+---
+import Container from "../ui/Container.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+import type { LandingConfig } from "../../types/landing";
+
+interface Props {
+  config: LandingConfig;
+}
+
+const { config } = Astro.props as Props;
+const fieldClass =
+  "mt-2 w-full rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-3 text-sm text-[color:var(--color-brand)] placeholder:text-[color:var(--color-text-muted)] transition focus:border-[color:var(--color-accent)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--color-accent)_30%,transparent)]";
+---
+
+<section id="contacto" class="py-20 sm:py-24 lg:py-28">
+  <Container size="wide">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(360px,1fr)]">
+      <div class="space-y-8 rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8">
+        <SectionHeader
+          eyebrow={config.contact.eyebrow}
+          title={config.contact.title}
+          description={config.contact.description}
+        />
+        <dl class="grid gap-6 text-sm">
+          <div>
+            <dt class="font-semibold text-[color:var(--color-brand)]">Teléfono</dt>
+            <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.phone}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-[color:var(--color-brand)]">Correo</dt>
+            <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.email}</dd>
+          </div>
+          {config.contact.whatsapp && (
+            <div>
+              <dt class="font-semibold text-[color:var(--color-brand)]">WhatsApp</dt>
+              <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.whatsapp}</dd>
+            </div>
+          )}
+          {config.contact.address && (
+            <div>
+              <dt class="font-semibold text-[color:var(--color-brand)]">Ubicación</dt>
+              <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.address}</dd>
+            </div>
+          )}
+          {config.contact.hours && (
+            <div>
+              <dt class="font-semibold text-[color:var(--color-brand)]">Horario</dt>
+              <dd class="mt-2 space-y-1 text-[color:var(--color-text-muted)]">
+                {config.contact.hours.map((line) => <p>{line}</p>)}
+              </dd>
+            </div>
+          )}
+        </dl>
+        {(config.contact.mapLabel || config.contact.mapUrl) && (
+          <div class="rounded-[1.5rem] border border-[color:var(--color-border)] bg-white/70 p-5 text-sm text-[color:var(--color-text-muted)]">
+            {config.contact.mapLabel && <p>{config.contact.mapLabel}</p>}
+            {config.contact.mapUrl && (
+              <a
+                href={config.contact.mapUrl}
+                class="mt-3 inline-flex text-sm font-semibold text-[color:var(--color-brand)] underline-offset-4 hover:underline"
+              >
+                Ver ubicación de referencia
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+      <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-white p-8 shadow-[var(--shadow-soft)]">
+        <form class="space-y-5">
+          {config.contact.form.fields.map((field) => (
+            <div>
+              <label for={field.name} class="text-sm font-semibold text-[color:var(--color-brand)]">
+                {field.label}
+              </label>
+              {field.type === "textarea" ? (
+                <textarea
+                  id={field.name}
+                  name={field.name}
+                  rows={5}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                  class={fieldClass}
+                ></textarea>
+              ) : (
+                <input
+                  id={field.name}
+                  name={field.name}
+                  type={field.type}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                  autocomplete={field.autocomplete}
+                  class={fieldClass}
+                />
+              )}
+            </div>
+          ))}
+          <button
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-full bg-[color:var(--color-brand)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--color-brand-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]"
+          >
+            {config.contact.form.submitLabel}
+          </button>
+          {config.contact.form.disclaimer && (
+            <p class="text-sm leading-6 text-[color:var(--color-text-muted)]">
+              {config.contact.form.disclaimer}
+            </p>
+          )}
+        </form>
+      </div>
+    </div>
+  </Container>
+</section>

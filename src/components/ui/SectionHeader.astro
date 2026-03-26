@@ -1,0 +1,39 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  class: className = ""
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "space-y-4",
+    align === "center" && "mx-auto max-w-3xl text-center",
+    className
+  ]}
+>
+  {eyebrow && (
+    <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[color:var(--color-accent)]">
+      {eyebrow}
+    </p>
+  )}
+  <h2 class="max-w-3xl font-heading text-4xl leading-none text-[color:var(--color-brand)] sm:text-5xl">
+    {title}
+  </h2>
+  {description && (
+    <p class="max-w-2xl text-base leading-7 text-[color:var(--color-text-muted)] sm:text-lg">
+      {description}
+    </p>
+  )}
+</div>

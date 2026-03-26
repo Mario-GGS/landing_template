@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #f4efe6;
+  --color-surface: #fbf7f1;
+  --color-surface-strong: #ebe2d6;
+  --color-text: #1e2a33;
+  --color-text-muted: #5f6a70;
+  --color-brand: #223646;
+  --color-brand-strong: #182832;
+  --color-accent: #7b8660;
+  --color-border: #d7ccbf;
+  --color-highlight: #cdb38b;
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+  --shadow-soft: 0 18px 50px rgba(34, 54, 70, 0.08);
+  --shadow-medium: 0 24px 70px rgba(34, 54, 70, 0.14);
+}
+
+@theme inline {
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-body);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(205, 179, 139, 0.14), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  summary,
+  input,
+  textarea {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  img {
+    display: block;
+  }
+
+  ::selection {
+    background: rgba(123, 134, 96, 0.2);
+    color: var(--color-brand);
+  }
+}
