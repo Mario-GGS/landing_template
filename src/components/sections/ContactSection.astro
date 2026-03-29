@@ -15,7 +15,7 @@ const fieldClass =
 <section id="contacto" class="py-20 sm:py-24 lg:py-28">
   <Container size="wide">
     <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(360px,1fr)]">
-      <div class="space-y-8 rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8">
+      <div class="space-y-8 rounded-4xl border border-(--color-border) bg-(--color-surface) p-8">
         <SectionHeader
           eyebrow={config.contact.eyebrow}
           title={config.contact.title}
@@ -66,7 +66,7 @@ const fieldClass =
         )}
       </div>
       <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-white p-8 shadow-[var(--shadow-soft)]">
-        <form class="space-y-5">
+        <form  id="n8n-contact-form" class="space-y-5">
           {config.contact.form.fields.map((field) => (
             <div>
               <label for={field.name} class="text-sm font-semibold text-[color:var(--color-brand)]">
@@ -108,5 +108,44 @@ const fieldClass =
         </form>
       </div>
     </div>
+    <script>
+  // 1. Seleccionamos el formulario por su ID
+  const form = document.getElementById('n8n-contact-form') as HTMLFormElement;
+
+  if (form) {
+    // 2. Escuchamos cuando el usuario le dé clic a "Enviar"
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Evitamos que la página se recargue
+
+      // 3. Extraemos todos los datos (name, business, email, phone, message)
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+
+      try {
+        // 🚨 IMPORTANTE: Pega aquí la URL de Test que te dio n8n
+        const WEBHOOK_URL = 'http://localhost:5678/webhook-test/53774623-a4e4-41f1-a185-fa0127812727';
+
+        // 4. Enviamos los datos a n8n
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json', // Le decimos a n8n que es un JSON
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          alert('¡Gracias! Hemos recibido tu mensaje.');
+          form.reset(); // Limpiamos los campos del formulario
+        } else {
+          alert('Hubo un problemita al enviar. Intenta de nuevo.');
+        }
+      } catch (error) {
+        console.error('Error de conexión:', error);
+        alert('No se pudo conectar con el servidor.');
+      }
+    });
+  }
+</script>
   </Container>
 </section>
