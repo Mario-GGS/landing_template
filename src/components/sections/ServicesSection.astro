@@ -1,7 +1,7 @@
 ---
+import type { LandingConfig } from "../../types/landing";
 import Container from "../ui/Container.astro";
 import SectionHeader from "../ui/SectionHeader.astro";
-import type { LandingConfig } from "../../types/landing";
 
 interface Props {
   config: LandingConfig;
@@ -10,58 +10,48 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section id="servicios" class="py-20 sm:py-24 lg:py-28">
+<section id="servicios" class="py-22 sm:py-26 lg:py-32">
   <Container size="wide">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div class="space-y-10">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
+      <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
         <SectionHeader
           eyebrow={config.services.eyebrow}
           title={config.services.title}
           description={config.services.description}
         />
-        <div class="grid gap-5 md:grid-cols-2">
-          {config.services.items.map((service) => (
-            <article class="group rounded-[1.75rem] border border-[color:var(--color-border)] bg-white/70 p-6 transition duration-200 hover:-translate-y-1 hover:border-[color:var(--color-accent)] hover:shadow-[var(--shadow-soft)]">
-              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[color:var(--color-surface-strong)] text-lg font-semibold text-[color:var(--color-brand)]">
-                {service.title.charAt(0)}
-              </div>
-              <h3 class="text-xl font-semibold text-[color:var(--color-brand)]">{service.title}</h3>
-              <p class="mt-3 text-sm leading-7 text-[color:var(--color-text-muted)]">{service.description}</p>
-              {service.bullets && (
-                <ul class="mt-5 space-y-2 text-sm text-[color:var(--color-text-muted)]">
-                  {service.bullets.map((bullet) => (
-                    <li class="flex gap-3">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--color-accent)]"></span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
-        </div>
       </div>
-      {config.services.visual && (
-        <aside class="lg:pt-24">
-          <div class="sticky top-28 space-y-5 rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-4">
-            <img
-              src={config.services.visual.src}
-              alt={config.services.visual.alt}
-              class="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
-              loading="lazy"
-            />
-            <div class="space-y-3 px-2 pb-2">
-              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--color-accent)]">
-                Soporte administrativo
-              </p>
-              <p class="text-sm leading-7 text-[color:var(--color-text-muted)]">
-                Un sistema contable confiable no solo cumple: también evita retrabajos, dudas y
-                decisiones con información incompleta.
-              </p>
+      <div class="grid gap-5 md:grid-cols-2">
+        {config.services.items.map((service) => (
+          <article
+            data-reveal
+            class="service-card group relative overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6"
+          >
+            <div class="absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(29,182,196,0.8),transparent)] opacity-0 transition duration-300 group-hover:opacity-100"></div>
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.28em] text-[color:var(--color-brand)]">
+                {service.index}
+              </span>
+              <span class="rounded-full border border-[color:var(--color-border)] px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)]">
+                FluxOps
+              </span>
             </div>
-          </div>
-        </aside>
-      )}
+            <h3 class="mt-8 max-w-[14ch] text-2xl font-semibold tracking-[-0.05em] text-[color:var(--color-text)]">
+              {service.title}
+            </h3>
+            <p class="mt-4 text-sm leading-7 text-[color:var(--color-text-muted)]">
+              {service.description}
+            </p>
+            <ul class="mt-6 space-y-2">
+              {service.bullets.map((bullet) => (
+                <li class="flex items-start gap-3 text-sm text-[color:var(--color-text)]">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[color:var(--color-accent)]"></span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </div>
   </Container>
 </section>

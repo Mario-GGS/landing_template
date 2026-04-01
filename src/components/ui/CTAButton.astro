@@ -10,9 +10,9 @@ const { label, href, variant = "primary", class: className = "" } = Astro.props 
 
 const variants = {
   primary:
-    "bg-[color:var(--color-brand)] text-white shadow-[var(--shadow-soft)] hover:bg-[color:var(--color-brand-strong)]",
+    "border border-transparent bg-[color:var(--color-text)] text-white shadow-[var(--shadow-soft)] hover:-translate-y-0.5 hover:bg-[color:var(--color-brand-strong)]",
   secondary:
-    "border border-[color:var(--color-border)] bg-white/70 text-[color:var(--color-brand)] hover:border-[color:var(--color-brand)] hover:bg-white",
+    "border border-[color:var(--color-border)] bg-white/72 text-[color:var(--color-text)] hover:-translate-y-0.5 hover:border-[color:var(--color-brand)] hover:bg-white",
   text: "text-[color:var(--color-brand)] underline-offset-4 hover:underline"
 };
 ---

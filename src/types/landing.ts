@@ -3,16 +3,23 @@ export type LinkItem = {
   href: string;
 };
 
-export type ImageAsset = {
-  src: string;
-  alt: string;
-};
-
 export type CTA = LinkItem & {
   variant?: "primary" | "secondary" | "text";
 };
 
-export type Metric = {
+export type NavItem = LinkItem & {
+  id?: string;
+};
+
+export type LogoVariant = {
+  name: string;
+  markBg: string;
+  markStroke: string;
+  markDot: string;
+  wordmark: string;
+};
+
+export type HeroStat = {
   value: string;
   label: string;
 };
@@ -20,21 +27,26 @@ export type Metric = {
 export type ServiceItem = {
   title: string;
   description: string;
-  bullets?: string[];
-  icon?: string;
-  href?: string;
+  bullets: string[];
+  index: string;
 };
 
 export type ProcessStep = {
   title: string;
   description: string;
+  detail: string;
 };
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role?: string;
-  company?: string;
+export type ProblemItem = {
+  title: string;
+  description: string;
+};
+
+export type ScenarioItem = {
+  title: string;
+  summary: string;
+  outcome: string;
+  stack: string[];
 };
 
 export type FAQItem = {
@@ -51,9 +63,10 @@ export type ContactField = {
   autocomplete?: string;
 };
 
-export type SocialLink = {
+export type ContactChannel = {
   label: string;
-  href: string;
+  value: string;
+  href?: string;
 };
 
 export type LandingConfig = {
@@ -64,10 +77,11 @@ export type LandingConfig = {
     tagline: string;
     metaTitle: string;
     metaDescription: string;
-    city: string;
   };
   brand: {
     logoText: string;
+    logoVariants: Record<string, LogoVariant>;
+    activeVariant: string;
   };
   theme: {
     colors: {
@@ -77,90 +91,78 @@ export type LandingConfig = {
       text: string;
       textMuted: string;
       brand: string;
+      brandStrong: string;
       accent: string;
+      accentSoft: string;
       border: string;
-      highlight: string;
+      grid: string;
+      glow: string;
     };
     fonts: {
       heading: string;
       body: string;
     };
-    heroStyle: "editorial-split" | "full-bleed";
   };
   navigation: {
-    items: LinkItem[];
+    items: NavItem[];
     primaryCta: CTA;
   };
   hero: {
-    eyebrow?: string;
+    eyebrow: string;
     headline: string;
     subheadline: string;
     primaryCta: CTA;
-    secondaryCta?: CTA;
+    secondaryCta: CTA;
     highlights: string[];
-    metrics: Metric[];
-    heroImage: ImageAsset;
+    stats: HeroStat[];
   };
   trust: {
-    title: string;
-    badges: string[];
-    metrics: Metric[];
+    items: string[];
   };
   services: {
-    eyebrow?: string;
+    eyebrow: string;
     title: string;
     description: string;
     items: ServiceItem[];
-    visual?: ImageAsset;
-  };
-  about: {
-    eyebrow?: string;
-    title: string;
-    paragraphs: string[];
-    bullets: string[];
-    stats: Metric[];
-    image: ImageAsset;
   };
   process: {
-    eyebrow?: string;
+    eyebrow: string;
     title: string;
     description: string;
     steps: ProcessStep[];
   };
-  testimonials: {
-    eyebrow?: string;
+  problems: {
+    eyebrow: string;
     title: string;
     description: string;
-    items: Testimonial[];
+    items: ProblemItem[];
+  };
+  scenarios: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    items: ScenarioItem[];
   };
   faq: {
-    eyebrow?: string;
+    eyebrow: string;
     title: string;
     description: string;
     items: FAQItem[];
   };
-  cta: {
+  contact: {
+    eyebrow: string;
     title: string;
     description: string;
     primaryCta: CTA;
     secondaryCta?: CTA;
-  };
-  contact: {
-    eyebrow?: string;
-    title: string;
-    description: string;
-    phone: string;
-    email: string;
-    whatsapp?: string;
-    address?: string;
-    hours?: string[];
-    mapLabel?: string;
-    mapUrl?: string;
-    socialLinks?: SocialLink[];
+    channels: ContactChannel[];
     form: {
+      endpoint?: string;
       submitLabel: string;
-      fields: ContactField[];
+      successMessage: string;
+      errorMessage: string;
       disclaimer?: string;
+      fields: ContactField[];
     };
   };
   footer: {

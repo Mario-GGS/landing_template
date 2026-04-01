@@ -1,0 +1,152 @@
+---
+interface Props {
+  successMessage: string;
+  errorMessage: string;
+}
+
+const { successMessage, errorMessage } = Astro.props as Props;
+---
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const initHeader = () => {
+    const header = document.querySelector("[data-site-header]");
+
+    if (!header) {
+      return;
+    }
+
+    const toggleHeader = () => {
+      header.toggleAttribute("data-scrolled", window.scrollY > 18);
+    };
+
+    toggleHeader();
+    window.addEventListener("scroll", toggleHeader, { passive: true });
+  };
+
+  const initHero = () => {
+    const hero = document.querySelector("[data-hero]");
+
+    if (!hero) {
+      return;
+    }
+
+    const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    timeline
+      .from("[data-hero-eyebrow]", { y: 24, opacity: 0, duration: 0.7 })
+      .from("[data-hero-headline]", { y: 36, opacity: 0, duration: 0.8 }, "-=0.45")
+      .from("[data-hero-copy]", { y: 22, opacity: 0, duration: 0.7 }, "-=0.5")
+      .from("[data-hero-ctas]", { y: 18, opacity: 0, duration: 0.65 }, "-=0.45")
+      .from("[data-hero-highlight]", { y: 18, opacity: 0, duration: 0.55, stagger: 0.08 }, "-=0.35")
+      .from("[data-hero-stat]", { y: 18, opacity: 0, duration: 0.55, stagger: 0.08 }, "-=0.25")
+      .from(
+        ".graph-node, .graph-panel, .graph-line, .graph-ring",
+        { scale: 0.92, opacity: 0, duration: 0.8, stagger: 0.04, transformOrigin: "center center" },
+        "-=0.65"
+      );
+
+    gsap.to(".graph-node", {
+      y: (index: number) => (index % 2 === 0 ? -8 : 8),
+      duration: 2.8,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      stagger: 0.12
+    });
+
+    gsap.to(".graph-ring", {
+      scale: 1.04,
+      opacity: 0.45,
+      duration: 2.6,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      stagger: 0.2
+    });
+  };
+
+  const initReveals = () => {
+    gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+      gsap.fromTo(
+        element,
+        { y: 34, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 84%"
+          }
+        }
+      );
+    });
+  };
+
+  const initForm = () => {
+    const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+    const feedback = document.querySelector<HTMLElement>("[data-form-feedback]");
+
+    if (!form || !feedback) {
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint?.trim() ?? "";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!endpoint) {
+        feedback.textContent = successMessage;
+        feedback.dataset.state = "idle";
+        return;
+      }
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      feedback.textContent = "Enviando...";
+      feedback.dataset.state = "loading";
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("request_failed");
+        }
+
+        form.reset();
+        feedback.textContent = successMessage;
+        feedback.dataset.state = "success";
+      } catch {
+        feedback.textContent = errorMessage;
+        feedback.dataset.state = "error";
+      }
+    });
+  };
+
+  const initPage = () => {
+    initHeader();
+    initHero();
+    initReveals();
+    initForm();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPage, { once: true });
+  } else {
+    initPage();
+  }
+</script>
