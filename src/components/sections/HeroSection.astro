@@ -1,7 +1,6 @@
 ---
 import Container from "../ui/Container.astro";
 import CTAButton from "../ui/CTAButton.astro";
-import BadgeList from "../ui/BadgeList.astro";
 import type { LandingConfig } from "../../types/landing";
 
 interface Props {
@@ -11,47 +10,100 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section id="inicio" class="relative overflow-hidden py-10 sm:py-14 lg:py-18">
-  <Container size="wide">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-center">
+<section id="inicio" data-animate-section="hero" class="relative overflow-hidden pb-18 pt-10 sm:pb-22 lg:pb-28 lg:pt-14">
+  <div data-hero-decor class="pointer-events-none absolute inset-0 hero-grid opacity-70"></div>
+  <div data-hero-decor class="pointer-events-none absolute left-[8%] top-16 h-48 w-48 rounded-full bg-[color:var(--color-glow)] blur-3xl"></div>
+  <div data-hero-decor class="pointer-events-none absolute right-[10%] top-20 h-56 w-56 rounded-full bg-[color:var(--color-glow-secondary)] blur-3xl"></div>
+
+  <Container size="wide" class="relative">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,0.98fr)] lg:items-center">
       <div class="max-w-2xl space-y-8">
         {config.hero.eyebrow && (
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-accent)]">
+          <p data-hero-eyebrow class="inline-flex rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-surface-strong)]/72 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[color:var(--color-brand)]">
             {config.hero.eyebrow}
           </p>
         )}
+
         <div class="space-y-6">
-          <h1 class="font-heading text-5xl leading-[0.92] text-[color:var(--color-brand)] sm:text-6xl lg:text-7xl">
+          <h1 data-hero-headline class="font-heading text-5xl leading-[0.9] tracking-[-0.05em] text-[color:var(--color-text)] sm:text-6xl lg:text-7xl">
             {config.hero.headline}
           </h1>
-          <p class="max-w-xl text-lg leading-8 text-[color:var(--color-text-muted)]">
+          <p data-hero-copy class="max-w-xl text-lg leading-8 text-[color:var(--color-text-muted)]">
             {config.hero.subheadline}
           </p>
         </div>
-        <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+
+        <div data-hero-ctas class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
           <CTAButton {...config.hero.primaryCta} />
           {config.hero.secondaryCta && <CTAButton {...config.hero.secondaryCta} />}
         </div>
-        <BadgeList items={config.hero.highlights} />
-        <dl class="grid gap-5 border-t border-[color:var(--color-border)] pt-6 sm:grid-cols-3">
-          {config.hero.metrics.map((metric) => (
-            <div class="space-y-1">
-              <dt class="text-3xl font-semibold text-[color:var(--color-brand)]">{metric.value}</dt>
-              <dd class="text-sm leading-6 text-[color:var(--color-text-muted)]">{metric.label}</dd>
-            </div>
+
+        <ul class="grid gap-3 text-sm text-[color:var(--color-text-muted)] sm:grid-cols-3">
+          {config.hero.highlights.map((highlight) => (
+            <li data-hero-badge class="rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/78 px-4 py-4 shadow-[var(--shadow-soft)]">
+              {highlight}
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
+
       <div class="relative">
-        <div class="absolute -left-8 top-6 h-32 w-32 rounded-full bg-[color:color-mix(in_srgb,var(--color-highlight)_45%,white)] blur-3xl"></div>
-        <figure class="relative overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 shadow-[var(--shadow-medium)]">
-          <img
-            src={config.hero.heroImage.src}
-            alt={config.hero.heroImage.alt}
-            class="aspect-[3/4] w-full rounded-[1.5rem] object-cover sm:aspect-[4/5] lg:aspect-[4/5]"
-            loading="eager"
-          />
-        </figure>
+        <div class="absolute -left-6 top-10 hidden rounded-3xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/88 px-5 py-4 text-sm text-[color:var(--color-text-muted)] shadow-[var(--shadow-soft)] sm:block">
+          <p class="font-semibold text-[color:var(--color-text)]">Lead intake</p>
+          <p class="mt-2">Formulario + CRM + notificación</p>
+        </div>
+
+            <div class="relative overflow-hidden rounded-[2rem] border border-[color:var(--color-border-strong)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-surface-strong)_86%,black),color-mix(in_srgb,var(--color-surface)_90%,black))] p-4 shadow-[var(--shadow-medium)]">
+          <div class="flex items-center justify-between border-b border-[color:var(--color-border)] px-2 pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[color:var(--color-brand)]">
+                FluxOps Flow
+              </p>
+              <p class="mt-2 text-sm text-[color:var(--color-text-muted)]">
+                Captura, routing y seguimiento en un mismo sistema
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--color-brand)]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--color-accent)]"></span>
+            </div>
+          </div>
+
+          <div data-hero-panel class="relative mt-5 rounded-[1.5rem] border border-[color:var(--color-border)] bg-[radial-gradient(circle_at_top,rgba(84,211,210,0.18),transparent_40%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent)] p-5">
+            <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
+              <div class="space-y-3 rounded-[1.35rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/80 p-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--color-brand)]">
+                  Entrada
+                </p>
+                <p class="text-sm leading-7 text-[color:var(--color-text)]">
+                  Landing, formulario o campaña generan un lead con datos listos para trabajar.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center">
+                <div class="h-px w-16 bg-[linear-gradient(90deg,var(--color-brand),var(--color-accent))] sm:w-20"></div>
+              </div>
+
+              <div class="space-y-3 rounded-[1.35rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/80 p-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--color-brand)]">
+                  Acción
+                </p>
+                <p class="text-sm leading-7 text-[color:var(--color-text)]">
+                  El sistema clasifica, notifica y mueve la oportunidad al flujo correcto.
+                </p>
+              </div>
+            </div>
+
+            <dl class="mt-5 grid gap-3 sm:grid-cols-3">
+              {config.hero.metrics.map((metric) => (
+                <div data-hero-metric class="rounded-[1.25rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/76 px-4 py-4">
+                  <dt class="text-sm font-semibold text-[color:var(--color-text)]">{metric.value}</dt>
+                  <dd class="mt-2 text-sm leading-6 text-[color:var(--color-text-muted)]">{metric.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
   </Container>

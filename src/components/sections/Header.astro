@@ -10,45 +10,51 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<header class="sticky top-0 z-40 border-b border-[color:color-mix(in_srgb,var(--color-border)_70%,transparent)] bg-[color:color-mix(in_srgb,var(--color-bg)_88%,white_12%)] backdrop-blur">
-  <Container class="py-4">
+<header class="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-[color:color-mix(in_srgb,var(--color-bg)_72%,transparent)] backdrop-blur-xl">
+  <Container size="wide" class="py-4">
     <div class="flex min-h-18 items-center justify-between gap-6">
-      <a href="#inicio" class="flex items-center gap-3 text-[color:var(--color-brand)]">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-border)] bg-white/80 font-heading text-lg font-semibold">
-          NC
+      <a href="#inicio" class="flex items-center gap-3 text-[color:var(--color-text)]">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:var(--color-border-strong)] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--color-brand)_26%,white_6%),color-mix(in_srgb,var(--color-surface)_86%,black))] text-sm font-bold tracking-[0.08em] text-[color:var(--color-brand)] shadow-[var(--shadow-soft)]">
+          FO
         </span>
         <span class="min-w-0">
-          <span class="block text-base font-semibold leading-none">{config.brand.logoText}</span>
-          <span class="mt-1 block text-xs uppercase tracking-[0.22em] text-[color:var(--color-text-muted)]">
-            {config.site.city}
+          <span class="block font-heading text-lg font-semibold leading-none tracking-[-0.03em]">
+            {config.brand.logoText}
+          </span>
+          <span class="mt-1 block text-[11px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)]">
+            automation studio
           </span>
         </span>
       </a>
+
       <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
         {config.navigation.items.map((item) => (
           <a
             href={item.href}
-            class="text-sm font-medium text-[color:var(--color-text-muted)] transition hover:text-[color:var(--color-brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-brand)]"
+            class="text-sm font-medium text-[color:var(--color-text-muted)] transition hover:text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-brand)]"
           >
             {item.label}
           </a>
         ))}
       </nav>
+
       <div class="hidden lg:block">
         <CTAButton {...config.navigation.primaryCta} />
       </div>
+
       <a
         href={config.navigation.primaryCta.href}
-        class="inline-flex rounded-full border border-[color:var(--color-border)] px-4 py-2 text-sm font-semibold text-[color:var(--color-brand)] lg:hidden"
+        class="inline-flex rounded-full border border-[color:var(--color-border-strong)] bg-[color:var(--color-surface)] px-4 py-2 text-sm font-semibold text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)] lg:hidden"
       >
         Contacto
       </a>
     </div>
+
     <nav aria-label="Secciones" class="mt-4 flex gap-3 overflow-x-auto pb-1 lg:hidden">
       {config.navigation.items.map((item) => (
         <a
           href={item.href}
-          class="whitespace-nowrap rounded-full border border-[color:var(--color-border)] bg-white/70 px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]"
+          class="whitespace-nowrap rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/88 px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]"
         >
           {item.label}
         </a>

@@ -1,0 +1,13 @@
+<script>
+  import { initializeLandingMotion } from "../../scripts/landing";
+
+  const start = () => {
+    initializeLandingMotion();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+</script>

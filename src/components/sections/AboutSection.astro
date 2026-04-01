@@ -10,40 +10,35 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section id="nosotros" class="bg-[color:var(--color-surface)] py-20 sm:py-24 lg:py-28">
+<section id="resultados" class="py-20 sm:py-24 lg:py-28">
   <Container size="wide">
-    <div class="grid gap-12 lg:grid-cols-[420px_minmax(0,1fr)] lg:items-center">
-      <figure class="overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-white p-3 shadow-[var(--shadow-soft)]">
-        <img
-          src={config.about.image.src}
-          alt={config.about.image.alt}
-          class="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
-          loading="lazy"
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
+      <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-surface-strong)_82%,black),color-mix(in_srgb,var(--color-surface)_88%,black))] p-8 shadow-[var(--shadow-soft)]">
+        <SectionHeader
+          eyebrow={config.about.eyebrow}
+          title={config.about.title}
+          description={config.about.paragraphs[0]}
         />
-      </figure>
-      <div class="space-y-8">
-        <SectionHeader eyebrow={config.about.eyebrow} title={config.about.title} />
-        <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(240px,0.9fr)]">
-          <div class="space-y-5 text-base leading-8 text-[color:var(--color-text-muted)]">
-            {config.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-            <ul class="space-y-3 border-t border-[color:var(--color-border)] pt-6">
-              {config.about.bullets.map((bullet) => (
-                <li class="flex gap-3">
-                  <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[color:var(--color-accent)]"></span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <dl class="grid gap-4">
-            {config.about.stats.map((stat) => (
-              <div class="rounded-[1.5rem] border border-[color:var(--color-border)] bg-white/80 px-5 py-5">
-                <dt class="text-3xl font-semibold text-[color:var(--color-brand)]">{stat.value}</dt>
-                <dd class="mt-2 text-sm leading-6 text-[color:var(--color-text-muted)]">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <p class="mt-5 text-base leading-8 text-[color:var(--color-text-muted)]">
+          {config.about.paragraphs[1]}
+        </p>
+        <ul class="mt-6 space-y-3">
+          {config.about.bullets.map((bullet) => (
+            <li class="flex gap-3 text-sm text-[color:var(--color-text)]">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[color:var(--color-brand)]"></span>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-3">
+        {config.about.stats.map((stat) => (
+          <article class="rounded-[1.8rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/86 p-6 shadow-[var(--shadow-soft)]">
+            <p class="text-2xl font-semibold tracking-[-0.03em] text-[color:var(--color-text)]">{stat.value}</p>
+            <p class="mt-3 text-sm leading-7 text-[color:var(--color-text-muted)]">{stat.label}</p>
+          </article>
+        ))}
       </div>
     </div>
   </Container>

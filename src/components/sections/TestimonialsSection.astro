@@ -10,26 +10,27 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section class="bg-[color:var(--color-brand)] py-20 text-white sm:py-24 lg:py-28">
+<section data-animate-section="testimonials" class="py-20 sm:py-24 lg:py-28">
   <Container size="wide">
-    <SectionHeader
-      eyebrow={config.testimonials.eyebrow}
-      title={config.testimonials.title}
-      description={config.testimonials.description}
-      class="!text-white [&_h2]:text-white [&_p]:text-white/72"
-    />
-    <div class="mt-12 grid gap-5 lg:grid-cols-3">
-      {config.testimonials.items.map((testimonial) => (
-        <article class="rounded-[1.75rem] border border-white/15 bg-white/8 p-6 backdrop-blur-sm">
-          <p class="text-base leading-8 text-white/88">“{testimonial.quote}”</p>
-          <footer class="mt-8 border-t border-white/15 pt-5">
-            <p class="font-semibold">{testimonial.name}</p>
-            <p class="mt-1 text-sm text-white/70">
-              {[testimonial.role, testimonial.company].filter(Boolean).join(", ")}
-            </p>
-          </footer>
-        </article>
-      ))}
+    <div class="rounded-[2.25rem] border border-[color:var(--color-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-brand)_14%,var(--color-surface)),color-mix(in_srgb,var(--color-surface-strong)_90%,black)_55%,color-mix(in_srgb,var(--color-accent)_16%,var(--color-surface)))] px-6 py-8 shadow-[var(--shadow-medium)] sm:px-8 sm:py-10">
+      <SectionHeader
+        eyebrow={config.testimonials.eyebrow}
+        title={config.testimonials.title}
+        description={config.testimonials.description}
+      />
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        {config.testimonials.items.map((testimonial) => (
+          <article data-result-card class="rounded-[1.75rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/78 p-6 backdrop-blur-sm">
+            <p class="text-base leading-8 text-[color:var(--color-text)]">“{testimonial.quote}”</p>
+            <footer class="mt-8 border-t border-[color:var(--color-border)] pt-5">
+              <p class="font-semibold text-[color:var(--color-text)]">{testimonial.name}</p>
+              <p class="mt-1 text-sm text-[color:var(--color-text-muted)]">
+                {[testimonial.role, testimonial.company].filter(Boolean).join(", ")}
+              </p>
+            </footer>
+          </article>
+        ))}
+      </div>
     </div>
   </Container>
 </section>

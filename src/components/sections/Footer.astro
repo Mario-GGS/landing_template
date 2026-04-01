@@ -10,15 +10,19 @@ const { config } = Astro.props as Props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)] py-10">
+<footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)]/90 py-10">
   <Container size="wide">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
       <div class="max-w-sm space-y-4">
-        <p class="font-heading text-3xl leading-none text-[color:var(--color-brand)]">{config.site.businessName}</p>
-        <p class="text-sm leading-7 text-[color:var(--color-text-muted)]">{config.footer.shortDescription}</p>
+        <p class="font-heading text-3xl leading-none tracking-[-0.03em] text-[color:var(--color-text)]">
+          {config.site.businessName}
+        </p>
+        <p class="text-sm leading-7 text-[color:var(--color-text-muted)]">
+          {config.footer.shortDescription}
+        </p>
       </div>
       <div>
-        <p class="text-sm font-semibold text-[color:var(--color-brand)]">Explora</p>
+        <p class="text-sm font-semibold text-[color:var(--color-text)]">Explora</p>
         <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
           {config.footer.links.map((item) => (
             <li>
@@ -28,7 +32,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <p class="text-sm font-semibold text-[color:var(--color-brand)]">Legal</p>
+        <p class="text-sm font-semibold text-[color:var(--color-text)]">Legal</p>
         <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
           {config.footer.legalLinks.map((item) => (
             <li>

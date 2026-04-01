@@ -5,7 +5,7 @@ interface Props {
   lang?: string;
 }
 
-const { title, description, lang = "es-MX" } = Astro.props;
+const { title, description, lang = "es" } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,7 +20,7 @@ const { title, description, lang = "es-MX" } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
@@ -28,7 +28,7 @@ const { title, description, lang = "es-MX" } = Astro.props;
   <body>
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[color:var(--color-brand)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[color:var(--color-brand)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[color:var(--color-brand-contrast)]"
     >
       Saltar al contenido
     </a>

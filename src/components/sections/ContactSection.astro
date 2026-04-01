@@ -9,67 +9,56 @@ interface Props {
 
 const { config } = Astro.props as Props;
 const fieldClass =
-  "mt-2 w-full rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-3 text-sm text-[color:var(--color-brand)] placeholder:text-[color:var(--color-text-muted)] transition focus:border-[color:var(--color-accent)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--color-accent)_30%,transparent)]";
+  "mt-2 w-full rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)] transition focus:border-[color:var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--color-brand)_18%,transparent)]";
 ---
 
 <section id="contacto" class="py-20 sm:py-24 lg:py-28">
   <Container size="wide">
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(360px,1fr)]">
-      <div class="space-y-8 rounded-4xl border border-(--color-border) bg-(--color-surface) p-8">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(360px,1fr)]">
+      <div class="space-y-8 rounded-[2rem] border border-[color:var(--color-border)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-surface-strong)_82%,black),color-mix(in_srgb,var(--color-surface)_88%,black))] p-8 shadow-[var(--shadow-soft)]">
         <SectionHeader
           eyebrow={config.contact.eyebrow}
           title={config.contact.title}
           description={config.contact.description}
         />
+
         <dl class="grid gap-6 text-sm">
           <div>
-            <dt class="font-semibold text-[color:var(--color-brand)]">Teléfono</dt>
+            <dt class="font-semibold text-[color:var(--color-text)]">Teléfono</dt>
             <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.phone}</dd>
           </div>
           <div>
-            <dt class="font-semibold text-[color:var(--color-brand)]">Correo</dt>
+            <dt class="font-semibold text-[color:var(--color-text)]">Correo</dt>
             <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.email}</dd>
           </div>
           {config.contact.whatsapp && (
             <div>
-              <dt class="font-semibold text-[color:var(--color-brand)]">WhatsApp</dt>
+              <dt class="font-semibold text-[color:var(--color-text)]">WhatsApp</dt>
               <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.whatsapp}</dd>
             </div>
           )}
           {config.contact.address && (
             <div>
-              <dt class="font-semibold text-[color:var(--color-brand)]">Ubicación</dt>
+              <dt class="font-semibold text-[color:var(--color-text)]">Ubicación</dt>
               <dd class="mt-2 text-[color:var(--color-text-muted)]">{config.contact.address}</dd>
             </div>
           )}
           {config.contact.hours && (
             <div>
-              <dt class="font-semibold text-[color:var(--color-brand)]">Horario</dt>
+              <dt class="font-semibold text-[color:var(--color-text)]">Horario</dt>
               <dd class="mt-2 space-y-1 text-[color:var(--color-text-muted)]">
                 {config.contact.hours.map((line) => <p>{line}</p>)}
               </dd>
             </div>
           )}
         </dl>
-        {(config.contact.mapLabel || config.contact.mapUrl) && (
-          <div class="rounded-[1.5rem] border border-[color:var(--color-border)] bg-white/70 p-5 text-sm text-[color:var(--color-text-muted)]">
-            {config.contact.mapLabel && <p>{config.contact.mapLabel}</p>}
-            {config.contact.mapUrl && (
-              <a
-                href={config.contact.mapUrl}
-                class="mt-3 inline-flex text-sm font-semibold text-[color:var(--color-brand)] underline-offset-4 hover:underline"
-              >
-                Ver ubicación de referencia
-              </a>
-            )}
-          </div>
-        )}
       </div>
-      <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-white p-8 shadow-[var(--shadow-soft)]">
-        <form  id="n8n-contact-form" class="space-y-5">
+
+      <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-8 shadow-[var(--shadow-medium)]">
+        <form class="space-y-5">
           {config.contact.form.fields.map((field) => (
             <div>
-              <label for={field.name} class="text-sm font-semibold text-[color:var(--color-brand)]">
+              <label for={field.name} class="text-sm font-semibold text-[color:var(--color-text)]">
                 {field.label}
               </label>
               {field.type === "textarea" ? (
@@ -96,7 +85,7 @@ const fieldClass =
           ))}
           <button
             type="submit"
-            class="inline-flex w-full items-center justify-center rounded-full bg-[color:var(--color-brand)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--color-brand-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]"
+            class="inline-flex w-full items-center justify-center rounded-full bg-[color:var(--color-brand)] px-5 py-3 text-sm font-semibold text-[color:var(--color-brand-contrast)] transition hover:bg-[color:var(--color-brand-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]"
           >
             {config.contact.form.submitLabel}
           </button>
@@ -108,44 +97,5 @@ const fieldClass =
         </form>
       </div>
     </div>
-    <script>
-  // 1. Seleccionamos el formulario por su ID
-  const form = document.getElementById('n8n-contact-form') as HTMLFormElement;
-
-  if (form) {
-    // 2. Escuchamos cuando el usuario le dé clic a "Enviar"
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault(); // Evitamos que la página se recargue
-
-      // 3. Extraemos todos los datos (name, business, email, phone, message)
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData);
-
-      try {
-        // 🚨 IMPORTANTE: Pega aquí la URL de Test que te dio n8n
-        const WEBHOOK_URL = 'http://localhost:5678/webhook-test/53774623-a4e4-41f1-a185-fa0127812727';
-
-        // 4. Enviamos los datos a n8n
-        const response = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json', // Le decimos a n8n que es un JSON
-          },
-          body: JSON.stringify(data),
-        });
-
-        if (response.ok) {
-          alert('¡Gracias! Hemos recibido tu mensaje.');
-          form.reset(); // Limpiamos los campos del formulario
-        } else {
-          alert('Hubo un problemita al enviar. Intenta de nuevo.');
-        }
-      } catch (error) {
-        console.error('Error de conexión:', error);
-        alert('No se pudo conectar con el servidor.');
-      }
-    });
-  }
-</script>
   </Container>
 </section>

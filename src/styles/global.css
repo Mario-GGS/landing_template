@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #f4efe6;
-  --color-surface: #fbf7f1;
-  --color-surface-strong: #ebe2d6;
-  --color-text: #1e2a33;
-  --color-text-muted: #5f6a70;
-  --color-brand: #223646;
-  --color-brand-strong: #182832;
-  --color-accent: #7b8660;
-  --color-border: #d7ccbf;
-  --color-highlight: #cdb38b;
-  --font-heading: "Cormorant Garamond", serif;
+  --color-bg: #071317;
+  --color-surface: #0c1b20;
+  --color-surface-strong: #10272d;
+  --color-text: #e8f7f7;
+  --color-text-muted: #9bb6bb;
+  --color-brand: #54d3d2;
+  --color-brand-strong: #3cbab9;
+  --color-brand-contrast: #052225;
+  --color-accent: #7ce7ff;
+  --color-border: #1d3940;
+  --color-border-strong: #2a4c54;
+  --color-highlight: #16343b;
+  --color-glow: rgba(84, 211, 210, 0.16);
+  --color-glow-secondary: rgba(124, 231, 255, 0.12);
+  --font-heading: "Sora", sans-serif;
   --font-body: "Manrope", sans-serif;
-  --shadow-soft: 0 18px 50px rgba(34, 54, 70, 0.08);
-  --shadow-medium: 0 24px 70px rgba(34, 54, 70, 0.14);
+  --shadow-soft: 0 18px 50px rgba(4, 14, 18, 0.22);
+  --shadow-medium: 0 28px 90px rgba(4, 14, 18, 0.32);
 }
 
 @theme inline {
@@ -30,8 +34,9 @@
   body {
     min-height: 100vh;
     background:
-      radial-gradient(circle at top left, rgba(205, 179, 139, 0.14), transparent 34%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+      radial-gradient(circle at top left, rgba(84, 211, 210, 0.12), transparent 28%),
+      radial-gradient(circle at top right, rgba(124, 231, 255, 0.09), transparent 20%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 18%);
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -43,7 +48,6 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    letter-spacing: -0.03em;
   }
 
   p {
@@ -60,7 +64,8 @@
       background-color 180ms ease,
       border-color 180ms ease,
       transform 180ms ease,
-      box-shadow 180ms ease;
+      box-shadow 180ms ease,
+      opacity 180ms ease;
   }
 
   img {
@@ -68,7 +73,17 @@
   }
 
   ::selection {
-    background: rgba(123, 134, 96, 0.2);
-    color: var(--color-brand);
+    background: rgba(84, 211, 210, 0.18);
+    color: var(--color-text);
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 90%);
   }
 }
