@@ -9,15 +9,17 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section class="border-y border-[color:var(--color-border)] bg-white/50 py-5" data-reveal>
+<section class="trust-stream relative z-10 -mt-16 pb-12">
   <Container size="wide">
-    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {config.trust.items.map((item) => (
-        <li class="flex items-center gap-3 rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm font-medium text-[color:var(--color-text)]">
-          <span class="h-2 w-2 rounded-full bg-[color:var(--color-accent)]"></span>
-          {item}
-        </li>
-      ))}
-    </ul>
+    <div class="trust-shell">
+      <div class="trust-label">active modules</div>
+      <div class="trust-marquee">
+        <div class="trust-marquee-track">
+          {[...config.trust.items, ...config.trust.items].map((item) => (
+            <span class="trust-item">{item}</span>
+          ))}
+        </div>
+      </div>
+    </div>
   </Container>
 </section>

@@ -12,38 +12,24 @@ const variant = config.brand.logoVariants[config.brand.activeVariant];
 
 <a href="#inicio" class="group inline-flex items-center gap-3 text-[color:var(--color-text)]">
   <span
-    class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border shadow-[0_10px_30px_rgba(8,44,52,0.12)]"
-    style={`background:${variant.markBg};border-color:${variant.markStroke};`}
+    class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-[1rem] border bg-[color:var(--color-surface)] shadow-[0_0_35px_rgba(77,232,255,0.12)]"
+    style={`border-color:${variant.markStroke};`}
     aria-hidden="true"
   >
-    <span
-      class="absolute inset-[6px] rounded-[0.9rem] border opacity-80"
-      style={`border-color:${variant.markStroke};`}
-    ></span>
-    <span
-      class="absolute left-[9px] top-[9px] h-2.5 w-2.5 rounded-full"
-      style={`background:${variant.markDot};box-shadow:0 0 18px ${variant.markDot};`}
-    ></span>
-    <span
-      class="absolute bottom-[10px] right-[9px] h-2.5 w-2.5 rounded-full"
-      style={`background:${variant.markDot};box-shadow:0 0 18px ${variant.markDot};`}
-    ></span>
-    <span
-      class="absolute inset-x-[14px] top-1/2 h-px -translate-y-1/2"
-      style={`background:${variant.markStroke};`}
-    ></span>
-    <span
-      class="absolute inset-y-[14px] left-1/2 w-px -translate-x-1/2"
-      style={`background:${variant.markStroke};`}
-    ></span>
+    <span class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(77,232,255,0.18),transparent_50%),radial-gradient(circle_at_70%_70%,rgba(140,91,255,0.18),transparent_42%)]"></span>
+    <span class="absolute inset-[7px] rounded-[0.8rem] border border-[color:var(--color-border)]"></span>
+    <span class="absolute left-[9px] top-[10px] h-2.5 w-2.5 rounded-full bg-[color:var(--color-brand)] shadow-[0_0_16px_var(--color-brand)]"></span>
+    <span class="absolute right-[9px] bottom-[10px] h-2.5 w-2.5 rounded-full bg-[color:var(--color-accent)] shadow-[0_0_16px_var(--color-accent)]"></span>
+    <span class="absolute inset-x-[13px] top-1/2 h-px -translate-y-1/2 bg-[linear-gradient(90deg,transparent,var(--color-brand),transparent)]"></span>
+    <span class="absolute inset-y-[13px] left-1/2 w-px -translate-x-1/2 bg-[linear-gradient(180deg,transparent,var(--color-accent),transparent)]"></span>
   </span>
   <span class="min-w-0">
-    <span class="block font-heading text-xl font-semibold tracking-[-0.04em] text-[color:var(--color-text)]">
+    <span class="block font-heading text-xl font-semibold tracking-[-0.06em] text-[color:var(--color-text)]">
       {config.brand.logoText}
     </span>
     {!compact && (
-      <span class="mt-1 block text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
-        automation studio
+      <span class="mt-1 block text-[10px] uppercase tracking-[0.34em] text-[color:var(--color-text-muted)]">
+        live automation system
       </span>
     )}
   </span>

@@ -11,7 +11,7 @@ const { config } = Astro.props as Props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-[color:var(--color-border)] bg-white/70 py-10">
+<footer class="footer-system border-t border-[color:var(--color-border)] py-10">
   <Container size="wide">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
       <div class="max-w-md space-y-4">
@@ -21,30 +21,18 @@ const year = new Date().getFullYear();
         </p>
       </div>
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[color:var(--color-text)]">
-          Navegación
-        </p>
-        <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
+        <p class="footer-label">navegación</p>
+        <ul class="footer-list">
           {config.footer.links.map((item) => (
-            <li>
-              <a href={item.href} class="hover:text-[color:var(--color-brand)]">
-                {item.label}
-              </a>
-            </li>
+            <li><a href={item.href}>{item.label}</a></li>
           ))}
         </ul>
       </div>
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[color:var(--color-text)]">
-          Legal
-        </p>
-        <ul class="mt-4 space-y-3 text-sm text-[color:var(--color-text-muted)]">
+        <p class="footer-label">legal</p>
+        <ul class="footer-list">
           {config.footer.legalLinks.map((item) => (
-            <li>
-              <a href={item.href} class="hover:text-[color:var(--color-brand)]">
-                {item.label}
-              </a>
-            </li>
+            <li><a href={item.href}>{item.label}</a></li>
           ))}
         </ul>
       </div>

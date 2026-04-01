@@ -19,16 +19,19 @@ const {
 <div
   class:list={[
     "space-y-4",
-    align === "center" && "mx-auto max-w-3xl text-center",
+    align === "center" && "mx-auto max-w-4xl text-center",
     className
   ]}
 >
   {eyebrow && (
-    <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[color:var(--color-brand)]">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.34em] text-[color:var(--color-brand)]">
       {eyebrow}
     </p>
   )}
-  <h2 class="max-w-[14ch] font-heading text-4xl leading-[0.96] tracking-[-0.06em] text-[color:var(--color-text)] sm:text-5xl">
+  <h2
+    data-split="words"
+    class="max-w-[14ch] font-heading text-4xl leading-[0.92] tracking-[-0.07em] text-[color:var(--color-text)] sm:text-5xl lg:text-6xl"
+  >
     {title}
   </h2>
   {description && (

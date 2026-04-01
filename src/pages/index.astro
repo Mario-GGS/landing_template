@@ -26,7 +26,21 @@ const logoVariant = config.brand.logoVariants[config.brand.activeVariant];
     style={`--color-bg:${config.theme.colors.bg};--color-surface:${config.theme.colors.surface};--color-surface-strong:${config.theme.colors.surfaceStrong};--color-text:${config.theme.colors.text};--color-text-muted:${config.theme.colors.textMuted};--color-brand:${config.theme.colors.brand};--color-brand-strong:${config.theme.colors.brandStrong};--color-accent:${config.theme.colors.accent};--color-accent-soft:${config.theme.colors.accentSoft};--color-border:${config.theme.colors.border};--color-grid:${config.theme.colors.grid};--color-glow:${config.theme.colors.glow};--font-heading:${config.theme.fonts.heading};--font-body:${config.theme.fonts.body};--logo-mark-bg:${logoVariant.markBg};--logo-mark-stroke:${logoVariant.markStroke};--logo-mark-dot:${logoVariant.markDot};--logo-wordmark:${logoVariant.wordmark};`}
   >
     <Header config={config} />
-    <main id="contenido">
+    <div class="system-stage" aria-hidden="true">
+      <div class="system-stage-grid"></div>
+      <div class="system-stage-grid system-stage-grid-fine"></div>
+      <div class="system-stage-noise"></div>
+      <div class="system-stage-glow system-stage-glow-a"></div>
+      <div class="system-stage-glow system-stage-glow-b"></div>
+      <div class="system-stage-path path-a"></div>
+      <div class="system-stage-path path-b"></div>
+      <div class="system-stage-path path-c"></div>
+      <div class="system-stage-node stage-node-a"></div>
+      <div class="system-stage-node stage-node-b"></div>
+      <div class="system-stage-node stage-node-c"></div>
+      <div class="system-stage-node stage-node-d"></div>
+    </div>
+    <main id="contenido" class="system-main">
       <HeroSection config={config} />
       <TrustBar config={config} />
       <ServicesSection config={config} />

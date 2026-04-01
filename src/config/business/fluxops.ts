@@ -5,45 +5,45 @@ export const fluxOpsConfig: LandingConfig = {
     language: "es",
     businessName: "FluxOps",
     legalName: "FluxOps Studio",
-    tagline: "Automatización operativa, integraciones y flujos conectados para equipos que necesitan menos fricción.",
-    metaTitle: "FluxOps | Automatización de procesos, integraciones y operaciones conectadas",
+    tagline: "Sistemas de automatización, integraciones y operaciones conectadas.",
+    metaTitle: "FluxOps | Sistemas de automatización en movimiento",
     metaDescription:
-      "Diseñamos e implementamos automatizaciones con n8n, integraciones internas, formularios inteligentes, dashboards operativos y landing pages conectadas a seguimiento real."
+      "FluxOps diseña automatizaciones con n8n, integraciones, intake comercial y sistemas operativos conectados para equipos que necesitan mover datos y decisiones sin fricción."
   },
   brand: {
     logoText: "FluxOps",
-    activeVariant: "teal",
+    activeVariant: "signal",
     logoVariants: {
-      teal: {
-        name: "Teal",
-        markBg: "#071d20",
-        markStroke: "#9ae7e8",
-        markDot: "#69d6df",
-        wordmark: "#dffafa"
+      signal: {
+        name: "Signal",
+        markBg: "#071018",
+        markStroke: "#68f0ff",
+        markDot: "#8c5bff",
+        wordmark: "#effdff"
       },
-      ice: {
-        name: "Ice",
-        markBg: "#dff8fb",
-        markStroke: "#0f6b74",
-        markDot: "#18b8c7",
-        wordmark: "#062a2e"
+      ultraviolet: {
+        name: "Ultraviolet",
+        markBg: "#100a1f",
+        markStroke: "#ab7dff",
+        markDot: "#4de8ff",
+        wordmark: "#f8f4ff"
       }
     }
   },
   theme: {
     colors: {
-      bg: "#f4fbfb",
-      surface: "#fbfefe",
-      surfaceStrong: "#edf7f8",
-      text: "#0c1820",
-      textMuted: "#556771",
-      brand: "#0d4f58",
-      brandStrong: "#093740",
-      accent: "#1db6c4",
-      accentSoft: "#9fe8ef",
-      border: "#d4e5e8",
-      grid: "rgba(8, 60, 66, 0.08)",
-      glow: "rgba(66, 198, 213, 0.22)"
+      bg: "#050505",
+      surface: "#0b0f16",
+      surfaceStrong: "#111827",
+      text: "#f5fbff",
+      textMuted: "#8ea0b9",
+      brand: "#4de8ff",
+      brandStrong: "#2ab6ff",
+      accent: "#8c5bff",
+      accentSoft: "#1a1232",
+      border: "#1f2b42",
+      grid: "rgba(77, 232, 255, 0.10)",
+      glow: "rgba(77, 232, 255, 0.18)"
     },
     fonts: {
       heading: "'Syne', sans-serif",
@@ -64,233 +64,234 @@ export const fluxOpsConfig: LandingConfig = {
     }
   },
   hero: {
-    eyebrow: "Automatización operativa para equipos que ya no quieren depender de tareas manuales",
-    headline: "Automatizamos procesos para que tu operación deje de depender de tareas manuales.",
+    eyebrow: "automation systems / orchestration / operating flows",
+    headline: "Automatizamos procesos para que tu operación funcione como un sistema en ejecución.",
     subheadline:
-      "Implementamos flujos con n8n, integraciones entre herramientas, landing pages conectadas a automatización, CRM intake y seguimiento automático para equipos pequeños y medianos.",
+      "n8n, integraciones internas, intake comercial, dashboards operativos y landing pages conectadas a automatización. Diseñamos flujos que capturan, enrutan, notifican y siguen sin fricción manual.",
     primaryCta: {
       label: "Agendar llamada",
       href: "#contacto"
     },
     secondaryCta: {
-      label: "Ver servicios",
+      label: "Explorar sistema",
       href: "#servicios",
       variant: "secondary"
     },
     highlights: [
-      "n8n e integraciones internas",
-      "Captura, clasificación y follow-up automáticos",
-      "Dashboards y visibilidad operativa"
+      "Procesos conectados",
+      "Follow-up automático",
+      "Visibilidad operativa",
+      "Sistemas ligeros"
     ],
     stats: [
-      { value: "< 4 semanas", label: "para poner un flujo prioritario en producción" },
-      { value: "1 fuente", label: "de verdad operativa en vez de datos dispersos" },
-      { value: "0 cuellos", label: "dependientes de una sola persona" }
+      { value: "capture", label: "los datos entran una vez y fluyen al sistema correcto" },
+      { value: "route", label: "cada evento dispara tareas, alertas o decisiones" },
+      { value: "close", label: "seguimiento y operación siguen corriendo sin perseguir" }
     ]
   },
   trust: {
     items: [
-      "Menos trabajo manual",
-      "Procesos conectados",
-      "Captura y seguimiento automáticos",
-      "Implementación rápida"
+      "n8n orchestration",
+      "crm intake",
+      "landing to workflow",
+      "ops visibility"
     ]
   },
   services: {
     eyebrow: "Servicios",
-    title: "Sistemas operativos livianos para vender, coordinar y dar seguimiento sin fricción.",
+    title: "Capas de automatización para capturar, mover y accionar información.",
     description:
-      "No vendemos automatización como adorno. Diseñamos flujos concretos que quitan tareas repetitivas, conectan herramientas y dejan trazabilidad real para operar mejor.",
+      "Cada bloque del sistema responde a un punto de fricción real. No son features sueltas: son módulos de operación conectada.",
     items: [
       {
         index: "01",
         title: "Automatización con n8n",
         description:
-          "Diseño y despliegue de flujos que eliminan pasos manuales, enrutan información y ejecutan acciones en el momento correcto.",
-        bullets: ["Webhooks, lógica y orquestación", "Procesos internos y comerciales"]
+          "Flujos con lógica, branching, webhooks, enriquecimiento de datos y tareas encadenadas entre sistemas.",
+        bullets: ["Orquestación operativa", "Triggers y acciones conectadas"]
       },
       {
         index: "02",
         title: "Integraciones entre herramientas",
         description:
-          "Conectamos CRM, formularios, email, hojas de cálculo, mensajería y sistemas internos para que la información deje de vivir fragmentada.",
-        bullets: ["Sincronización de datos", "Eventos y acciones entre plataformas"]
+          "Conectamos CRM, formularios, mensajería, hojas de cálculo, email y herramientas internas para que la operación deje de depender de copiar y pegar.",
+        bullets: ["Sincronización útil", "Menos datos dispersos"]
       },
       {
         index: "03",
-        title: "Landing pages orientadas a conversión",
+        title: "Landing pages conectadas",
         description:
-          "Creamos páginas que no sólo capturan leads: también activan automatizaciones, clasifican intención y disparan seguimiento.",
-        bullets: ["Mensajería clara y B2B", "Conexión a pipelines y automatizaciones"]
+          "Diseñamos páginas y experiencias de captura donde cada envío clasifica, enruta y dispara seguimiento real desde el primer contacto.",
+        bullets: ["Conversión + automatización", "Intake y segmentación"]
       },
       {
         index: "04",
         title: "Formularios y pipelines automáticos",
         description:
-          "Captura inteligente, validación de datos, asignación, enriquecimiento y creación automática de registros o tareas.",
-        bullets: ["Intake comercial y operativo", "Rutas por prioridad o segmento"]
+          "Intake inteligente, validación, scoring, asignación y creación automática de registros o tareas.",
+        bullets: ["Menos retrabajo", "Más velocidad de respuesta"]
       },
       {
         index: "05",
-        title: "Dashboards y visibilidad operativa",
+        title: "Dashboards operativos",
         description:
-          "Convertimos actividad dispersa en vistas claras para saber qué entró, qué se atendió, dónde se atoró y qué requiere acción.",
-        bullets: ["Métricas útiles", "Seguimiento sin perseguir datos"]
+          "Paneles para ver qué entró, qué está en riesgo, quién tiene el siguiente paso y dónde se atoró el flujo.",
+        bullets: ["Señal clara", "Seguimiento accionable"]
       },
       {
         index: "06",
         title: "Optimización de procesos internos",
         description:
-          "Mapeamos cómo opera tu equipo hoy y rediseñamos el flujo para reducir dependencia humana, retrabajo y tiempos muertos.",
-        bullets: ["Diagnóstico de fricción", "Mejora iterativa del sistema"]
+          "Analizamos el proceso actual, detectamos puntos de falla y rediseñamos el sistema para reducir dependencia humana.",
+        bullets: ["Diagnóstico de fricción", "Mejora continua"]
       }
     ]
   },
   process: {
-    eyebrow: "Cómo trabajamos",
-    title: "Entramos al proceso, no sólo a la herramienta.",
+    eyebrow: "Proceso",
+    title: "Entramos al flujo, lo desarmamos y lo volvemos a correr mejor.",
     description:
-      "La implementación funciona porque primero entendemos dónde se pierde tiempo, qué decisiones necesitan contexto y qué parte del flujo conviene automatizar ahora.",
+      "El trabajo se parece más a intervenir un sistema vivo que a entregar una página corporativa.",
     steps: [
       {
         title: "Descubrimiento del proceso",
         description:
-          "Documentamos entradas, responsables, excepciones y puntos de fricción para ver cómo opera realmente el equipo.",
-        detail: "Qué pasa hoy, dónde se rompe y cuánto cuesta mantenerlo manual."
+          "Mapeamos entradas, responsables, handoffs, tiempos muertos y excepciones para entender cómo corre hoy la operación.",
+        detail: "Observamos fricción, puntos manuales y dependencias ocultas."
       },
       {
         title: "Diseño del flujo",
         description:
-          "Definimos el recorrido ideal de la información, reglas, validaciones y handoffs entre herramientas o personas.",
-        detail: "Arquitectura simple, trazable y con margen para crecer."
+          "Definimos la arquitectura de eventos, reglas, validaciones y canales que sostienen el sistema automatizado.",
+        detail: "Diseño de data flow, triggers y estados de decisión."
       },
       {
         title: "Implementación e integración",
         description:
-          "Construimos los flujos, conectamos herramientas, probamos escenarios y dejamos el sistema listo para operar.",
-        detail: "n8n, formularios, CRM, alerts, dashboards y lógica de negocio."
+          "Construimos automatizaciones, conectamos herramientas, configuramos alertas y dejamos cada capa operando.",
+        detail: "n8n, CRM, forms, dashboards, notificaciones y lógica."
       },
       {
         title: "Iteración y mejora",
         description:
-          "Medimos uso, detectamos cuellos nuevos y ajustamos el sistema para que siga siendo útil cuando cambie la operación.",
-        detail: "Automatización viva, no entrega estática."
+          "Medimos, ajustamos y expandimos para que el sistema siga siendo útil cuando el negocio cambia.",
+        detail: "Optimización continua basada en operación real."
       }
     ]
   },
   problems: {
     eyebrow: "Qué resolvemos",
-    title: "Problemas operativos que parecen normales hasta que empiezan a costar ventas, tiempo y foco.",
+    title: "Puntos de fricción que frenan el sistema aunque el equipo ya los vea como normales.",
     description:
-      "Si tu equipo todavía depende de copiar, perseguir, reenviar o preguntar para saber qué sigue, el proceso ya está pidiendo una capa de sistema.",
+      "Cuando el proceso depende de revisar inboxes, copiar datos, preguntar estados o recordar seguimientos, todavía no está corriendo como sistema.",
     items: [
       {
-        title: "Leads que se pierden entre formularios, inboxes y chats",
+        title: "Leads que se pierden entre formularios, correo y chats",
         description:
-          "Centralizamos captura, clasificación y asignación para que cada oportunidad entre al flujo correcto desde el primer minuto."
+          "Captura centralizada, routing automático y seguimiento inmediato para que nada quede flotando."
       },
       {
-        title: "Captura manual en Excel o múltiples hojas sin dueño claro",
+        title: "Datos que viven en Excel, notas sueltas o varias herramientas sin sincronía",
         description:
-          "Reducimos doble captura y consolidamos la información donde sí se puede operar y medir."
+          "Consolidamos eventos y campos para que ventas y operación trabajen con la misma señal."
       },
       {
-        title: "Seguimientos tardíos o inconsistentes",
+        title: "Seguimientos tardíos porque alguien tenía que acordarse",
         description:
-          "Disparamos mensajes, recordatorios y tareas de forma automática según prioridad, etapa o tiempo sin respuesta."
+          "Recordatorios, secuencias y alertas disparadas por reglas, tiempo o comportamiento."
       },
       {
-        title: "Datos dispersos entre herramientas",
+        title: "Procesos que sólo funcionan si cierta persona está conectada",
         description:
-          "Conectamos fuentes y normalizamos eventos para que ventas, operación y dirección trabajen con la misma señal."
+          "Automatización, handoffs claros y trazabilidad para bajar el riesgo operativo."
       },
       {
-        title: "Procesos que sólo funcionan si cierta persona está disponible",
+        title: "Operación sin visibilidad de qué entró, qué avanzó y qué se estancó",
         description:
-          "Diseñamos handoffs claros y automatizaciones que reducen dependencia individual y riesgo operativo."
+          "Paneles y estados útiles para leer el sistema en tiempo real."
       }
     ]
   },
   scenarios: {
-    eyebrow: "Casos / escenarios",
-    title: "Ejemplos de flujos que implementamos con frecuencia.",
+    eyebrow: "Casos",
+    title: "Escenarios donde la automatización cambia el ritmo del equipo.",
     description:
-      "No son promesas abstractas. Son escenarios operativos concretos que suelen generar impacto rápido cuando se resuelven bien.",
+      "Casos frecuentes donde una capa de sistema bien diseñada elimina fricción y acelera respuesta.",
     items: [
       {
         title: "Cotizaciones automáticas",
         summary:
-          "Un formulario captura variables clave, valida datos y dispara una cotización base o una tarea lista para revisión comercial.",
-        outcome: "Menos tiempo administrativo y respuesta inicial mucho más rápida.",
-        stack: ["Formulario", "n8n", "Email", "CRM"]
+          "El usuario completa variables clave, el sistema valida, calcula y dispara una salida comercial o tarea de revisión.",
+        outcome: "Menos tiempo administrativo, respuesta inicial mucho más rápida.",
+        stack: ["form", "n8n", "email", "crm"]
       },
       {
         title: "Formularios conectados a CRM",
         summary:
-          "Cada envío crea o actualiza contactos, clasifica origen e intención y asigna owner o pipeline automáticamente.",
-        outcome: "Entrada limpia al CRM y menos leads perdidos por captura incompleta.",
-        stack: ["Landing", "Webhook", "CRM", "Routing"]
+          "Cada envío crea o actualiza registros, clasifica origen y asigna owner o pipeline automáticamente.",
+        outcome: "Entrada limpia al CRM y menos pérdida por captura deficiente.",
+        stack: ["landing", "webhook", "crm", "routing"]
       },
       {
         title: "Seguimiento automático de prospectos",
         summary:
-          "Secuencias de contacto, recordatorios y alertas se activan según comportamiento, etapa o inactividad.",
-        outcome: "Seguimiento constante sin depender de memoria o tareas manuales.",
-        stack: ["CRM", "n8n", "Email", "WhatsApp"]
+          "Secuencias y recordatorios se activan según etapa, respuesta o inactividad para sostener el ritmo comercial.",
+        outcome: "Seguimiento constante sin depender de memoria humana.",
+        stack: ["crm", "n8n", "email", "whatsapp"]
       },
       {
         title: "Alertas y aprobación interna",
         summary:
-          "Cuando un caso supera un umbral, el sistema notifica, solicita aprobación y deja registro de la decisión tomada.",
-        outcome: "Menos fricción entre equipos y tiempos de respuesta internos más cortos.",
-        stack: ["Slack", "Email", "n8n", "Dashboard"]
+          "Cuando un caso cruza un umbral, el sistema alerta, solicita validación y registra la decisión tomada.",
+        outcome: "Menos cuellos internos y mejor coordinación entre áreas.",
+        stack: ["slack", "email", "n8n", "dashboard"]
       }
     ]
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Preguntas normales antes de mover un proceso crítico.",
+    title: "Preguntas antes de intervenir un flujo que ya toca ventas u operación.",
     description:
-      "La mayoría de las conversaciones empieza aquí: alcance, tiempos, herramientas y qué tanto se necesita cambiar para que funcione.",
+      "El objetivo no es meter complejidad visual o técnica, sino hacer que el sistema corra mejor.",
     items: [
       {
-        question: "¿Necesitamos cambiar todas nuestras herramientas para automatizar?",
+        question: "¿Necesitamos cambiar todo el stack para automatizar?",
         answer:
-          "No. Normalmente trabajamos sobre el stack existente y conectamos lo que ya usan. Sólo recomendamos cambiar algo si hoy introduce demasiada fricción o limita una parte crítica del flujo."
+          "No. Normalmente integramos lo que ya usan y sólo proponemos reemplazos si una herramienta está bloqueando una parte crítica del flujo."
       },
       {
-        question: "¿n8n sirve para una pyme o es sólo para operaciones complejas?",
+        question: "¿Esto aplica sólo para equipos grandes?",
         answer:
-          "Sirve muy bien para pymes porque permite construir automatizaciones útiles sin una capa pesada de software a medida. La clave está en diseñar bien el proceso, no en acumular nodos."
+          "No. Justamente equipos pequeños y medianos ganan mucho cuando dejan de depender de tareas manuales repetitivas."
       },
       {
-        question: "¿Cuánto tarda una implementación?",
+        question: "¿Pueden diseñar también la captura de entrada?",
         answer:
-          "Depende del flujo, pero un caso acotado puede quedar operativo en pocas semanas. Empezamos por el proceso con más fricción o mayor retorno y construimos desde ahí."
+          "Sí. Landing, formulario e intake pueden diseñarse como parte del sistema para que el frontend ya nazca conectado al flujo."
       },
       {
-        question: "¿También pueden diseñar la landing o el formulario de entrada?",
+        question: "¿Cuánto tarda una primera implementación útil?",
         answer:
-          "Sí. Podemos trabajar la parte de conversión y captura para que el frontend ya nazca conectado al pipeline, en vez de dejar la automatización para después."
+          "Depende del alcance, pero un flujo prioritario bien delimitado puede estar operando en pocas semanas."
       },
       {
-        question: "¿Qué pasa si el proceso cambia después?",
+        question: "¿Qué pasa si luego cambian nuestras reglas o proceso?",
         answer:
-          "Lo normal es que cambie. Por eso planteamos flujos modulares y una fase de iteración para ajustar reglas, campos, rutas o alertas conforme madura la operación."
+          "Lo normal es que cambie. Por eso estructuramos los flujos para iterar, no para quedar congelados."
       }
     ]
   },
   contact: {
     eyebrow: "Contacto",
-    title: "Si hay un proceso que hoy depende de seguimiento manual, ya hay algo que podemos mejorar.",
+    title: "Si tu operación hoy depende de perseguir datos, ya hay un sistema por diseñar.",
     description:
-      "Cuéntanos qué parte de tu operación se atora, dónde se pierde información o qué tarea nadie quiere seguir haciendo a mano.",
+      "Cuéntanos qué proceso se atora, dónde se pierde la señal o qué parte del equipo sigue operando a mano.",
     primaryCta: {
       label: "Agendar llamada",
       href: "mailto:hola@fluxops.studio?subject=Agendar%20llamada%20con%20FluxOps"
     },
     secondaryCta: {
-      label: "Escribir por email",
+      label: "Enviar email",
       href: "mailto:hola@fluxops.studio",
       variant: "secondary"
     },
@@ -301,21 +302,20 @@ export const fluxOpsConfig: LandingConfig = {
         href: "mailto:hola@fluxops.studio"
       },
       {
-        label: "LinkedIn",
-        value: "FluxOps Studio",
-        href: "https://www.linkedin.com"
+        label: "Stack",
+        value: "n8n / CRM / forms / dashboards / messaging"
       },
       {
         label: "Cobertura",
-        value: "Implementación remota para equipos en LATAM y España"
+        value: "LATAM + España / implementación remota"
       }
     ],
     form: {
       submitLabel: "Enviar consulta",
-      successMessage: "Mensaje enviado. Revisa el endpoint del formulario si quieres conectarlo a n8n.",
-      errorMessage: "No se pudo enviar. Verifica el endpoint configurado para este template.",
+      successMessage: "Template listo. Conecta el endpoint del formulario para enviarlo al sistema real.",
+      errorMessage: "No se pudo enviar. Revisa el endpoint configurado para este template.",
       disclaimer:
-        "Este template deja el formulario listo para conectarlo a tu webhook o herramienta de intake.",
+        "El formulario queda listo para conectarse a tu webhook, CRM intake o flujo de n8n.",
       fields: [
         {
           name: "name",
@@ -350,17 +350,17 @@ export const fluxOpsConfig: LandingConfig = {
         },
         {
           name: "message",
-          label: "¿Qué proceso quieres automatizar?",
+          label: "¿Qué quieres automatizar?",
           type: "textarea",
           required: true,
-          placeholder: "Ej. Los leads entran por web y WhatsApp, luego alguien los copia a Excel y el seguimiento llega tarde."
+          placeholder: "Ej. Entradas desde formulario y WhatsApp, asignación a CRM y follow-up automático."
         }
       ]
     }
   },
   footer: {
     shortDescription:
-      "FluxOps diseña automatizaciones, integraciones y sistemas livianos para operar con menos fricción y más trazabilidad.",
+      "Sistemas de automatización en movimiento para equipos que necesitan capturar, enrutar y ejecutar sin trabajo manual innecesario.",
     links: [
       { label: "Servicios", href: "#servicios" },
       { label: "Proceso", href: "#proceso" },

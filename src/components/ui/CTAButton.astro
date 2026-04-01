@@ -10,17 +10,18 @@ const { label, href, variant = "primary", class: className = "" } = Astro.props 
 
 const variants = {
   primary:
-    "border border-transparent bg-[color:var(--color-text)] text-white shadow-[var(--shadow-soft)] hover:-translate-y-0.5 hover:bg-[color:var(--color-brand-strong)]",
+    "border border-[color:rgba(77,232,255,0.45)] bg-[linear-gradient(135deg,rgba(77,232,255,0.18),rgba(42,182,255,0.08)_48%,rgba(140,91,255,0.18))] text-[color:var(--color-text)] shadow-[0_0_40px_rgba(77,232,255,0.16)] hover:scale-[1.02] hover:border-[color:var(--color-brand)] hover:shadow-[0_0_50px_rgba(77,232,255,0.26)]",
   secondary:
-    "border border-[color:var(--color-border)] bg-white/72 text-[color:var(--color-text)] hover:-translate-y-0.5 hover:border-[color:var(--color-brand)] hover:bg-white",
+    "border border-[color:var(--color-border)] bg-[rgba(11,15,22,0.72)] text-[color:var(--color-text)] hover:scale-[1.02] hover:border-[color:rgba(140,91,255,0.6)] hover:shadow-[0_0_36px_rgba(140,91,255,0.18)]",
   text: "text-[color:var(--color-brand)] underline-offset-4 hover:underline"
 };
 ---
 
 <a
   href={href}
+  data-hover-glow
   class:list={[
-    "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]",
+    "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold backdrop-blur-sm transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]",
     variants[variant],
     className
   ]}

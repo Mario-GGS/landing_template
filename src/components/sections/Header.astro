@@ -11,29 +11,26 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<header
-  data-site-header
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent"
->
+<header data-site-header class="fixed inset-x-0 top-0 z-50">
   <Container size="wide" class="py-4">
-    <div class="flex items-center justify-between gap-6 rounded-full px-1">
+    <div class="header-shell flex items-center justify-between gap-6 rounded-full px-4 py-3">
       <Logo config={config} compact />
-      <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
+      <nav aria-label="Principal" class="hidden items-center gap-7 xl:flex">
         {config.navigation.items.map((item) => (
           <a
             href={item.href}
-            class="text-sm font-medium text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-brand)]"
+            class="text-sm font-medium uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]"
           >
             {item.label}
           </a>
         ))}
       </nav>
       <div class="hidden lg:block">
-        <CTAButton {...config.navigation.primaryCta} class="min-w-[10rem]" />
+        <CTAButton {...config.navigation.primaryCta} class="min-w-[10.5rem]" />
       </div>
       <a
         href={config.navigation.primaryCta.href}
-        class="inline-flex h-11 items-center rounded-full border border-[color:var(--color-border)] bg-white/70 px-4 text-sm font-semibold text-[color:var(--color-text)] lg:hidden"
+        class="inline-flex items-center rounded-full border border-[color:var(--color-border)] bg-[rgba(11,15,22,0.75)] px-4 py-2 text-sm font-semibold text-[color:var(--color-text)] lg:hidden"
       >
         Llamada
       </a>

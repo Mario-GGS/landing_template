@@ -10,43 +10,36 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section id="casos" class="py-22 sm:py-26 lg:py-32">
+<section id="casos" data-cases-section class="cases-system scene-section py-24 lg:py-0">
   <Container size="wide">
-    <div data-reveal>
-      <SectionHeader
-        eyebrow={config.scenarios.eyebrow}
-        title={config.scenarios.title}
-        description={config.scenarios.description}
-      />
-    </div>
+    <div class="cases-shell">
+      <div class="cases-copy" data-reveal>
+        <SectionHeader
+          eyebrow={config.scenarios.eyebrow}
+          title={config.scenarios.title}
+          description={config.scenarios.description}
+        />
+      </div>
 
-    <div class="mt-12 grid gap-5 lg:grid-cols-2">
-      {config.scenarios.items.map((scenario) => (
-        <article
-          data-reveal
-          class="scenario-card rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 sm:p-7"
-        >
-          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[color:var(--color-brand)]">
-            Escenario
-          </p>
-          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.05em] text-[color:var(--color-text)]">
-            {scenario.title}
-          </h3>
-          <p class="mt-4 text-sm leading-7 text-[color:var(--color-text-muted)]">
-            {scenario.summary}
-          </p>
-          <p class="mt-6 rounded-[1.25rem] border border-[color:var(--color-border)] bg-white/70 px-4 py-4 text-sm leading-7 text-[color:var(--color-text)]">
-            {scenario.outcome}
-          </p>
-          <ul class="mt-6 flex flex-wrap gap-2">
-            {scenario.stack.map((item) => (
-              <li class="rounded-full border border-[color:var(--color-border)] px-3 py-2 text-xs uppercase tracking-[0.18em] text-[color:var(--color-text-muted)]">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
+      <div class="cases-viewport" data-cases-viewport>
+        <div class="cases-orbit orbit-left" aria-hidden="true"></div>
+        <div class="cases-orbit orbit-right" aria-hidden="true"></div>
+        <div class="cases-track" data-cases-track>
+          {config.scenarios.items.map((scenario) => (
+            <article data-hover-card class="case-panel">
+              <p class="case-kicker">scenario</p>
+              <h3 class="case-title">{scenario.title}</h3>
+              <p class="case-summary">{scenario.summary}</p>
+              <div class="case-outcome">{scenario.outcome}</div>
+              <ul class="case-stack">
+                {scenario.stack.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </Container>
 </section>
