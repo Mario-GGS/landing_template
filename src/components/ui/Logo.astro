@@ -1,0 +1,50 @@
+---
+import type { LandingConfig } from "../../types/landing";
+
+interface Props {
+  config: LandingConfig;
+  compact?: boolean;
+}
+
+const { config, compact = false } = Astro.props as Props;
+const variant = config.brand.logoVariants[config.brand.activeVariant];
+---
+
+<a href="#inicio" class="group inline-flex items-center gap-3 text-[color:var(--color-text)]">
+  <span
+    class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl border shadow-[0_10px_30px_rgba(8,44,52,0.12)]"
+    style={`background:${variant.markBg};border-color:${variant.markStroke};`}
+    aria-hidden="true"
+  >
+    <span
+      class="absolute inset-[6px] rounded-[0.9rem] border opacity-80"
+      style={`border-color:${variant.markStroke};`}
+    ></span>
+    <span
+      class="absolute left-[9px] top-[9px] h-2.5 w-2.5 rounded-full"
+      style={`background:${variant.markDot};box-shadow:0 0 18px ${variant.markDot};`}
+    ></span>
+    <span
+      class="absolute bottom-[10px] right-[9px] h-2.5 w-2.5 rounded-full"
+      style={`background:${variant.markDot};box-shadow:0 0 18px ${variant.markDot};`}
+    ></span>
+    <span
+      class="absolute inset-x-[14px] top-1/2 h-px -translate-y-1/2"
+      style={`background:${variant.markStroke};`}
+    ></span>
+    <span
+      class="absolute inset-y-[14px] left-1/2 w-px -translate-x-1/2"
+      style={`background:${variant.markStroke};`}
+    ></span>
+  </span>
+  <span class="min-w-0">
+    <span class="block font-heading text-xl font-semibold tracking-[-0.04em] text-[color:var(--color-text)]">
+      {config.brand.logoText}
+    </span>
+    {!compact && (
+      <span class="mt-1 block text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
+        automation studio
+      </span>
+    )}
+  </span>
+</a>

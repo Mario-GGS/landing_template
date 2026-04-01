@@ -1,7 +1,8 @@
 ---
+import type { LandingConfig } from "../../types/landing";
 import Container from "../ui/Container.astro";
 import CTAButton from "../ui/CTAButton.astro";
-import type { LandingConfig } from "../../types/landing";
+import Logo from "../ui/Logo.astro";
 
 interface Props {
   config: LandingConfig;
@@ -10,49 +11,32 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<header class="sticky top-0 z-40 border-b border-[color:color-mix(in_srgb,var(--color-border)_70%,transparent)] bg-[color:color-mix(in_srgb,var(--color-bg)_88%,white_12%)] backdrop-blur">
-  <Container class="py-4">
-    <div class="flex min-h-18 items-center justify-between gap-6">
-      <a href="#inicio" class="flex items-center gap-3 text-[color:var(--color-brand)]">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-border)] bg-white/80 font-heading text-lg font-semibold">
-          NC
-        </span>
-        <span class="min-w-0">
-          <span class="block text-base font-semibold leading-none">{config.brand.logoText}</span>
-          <span class="mt-1 block text-xs uppercase tracking-[0.22em] text-[color:var(--color-text-muted)]">
-            {config.site.city}
-          </span>
-        </span>
-      </a>
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent"
+>
+  <Container size="wide" class="py-4">
+    <div class="flex items-center justify-between gap-6 rounded-full px-1">
+      <Logo config={config} compact />
       <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
         {config.navigation.items.map((item) => (
           <a
             href={item.href}
-            class="text-sm font-medium text-[color:var(--color-text-muted)] transition hover:text-[color:var(--color-brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-brand)]"
+            class="text-sm font-medium text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-brand)]"
           >
             {item.label}
           </a>
         ))}
       </nav>
       <div class="hidden lg:block">
-        <CTAButton {...config.navigation.primaryCta} />
+        <CTAButton {...config.navigation.primaryCta} class="min-w-[10rem]" />
       </div>
       <a
         href={config.navigation.primaryCta.href}
-        class="inline-flex rounded-full border border-[color:var(--color-border)] px-4 py-2 text-sm font-semibold text-[color:var(--color-brand)] lg:hidden"
+        class="inline-flex h-11 items-center rounded-full border border-[color:var(--color-border)] bg-white/70 px-4 text-sm font-semibold text-[color:var(--color-text)] lg:hidden"
       >
-        Contacto
+        Llamada
       </a>
     </div>
-    <nav aria-label="Secciones" class="mt-4 flex gap-3 overflow-x-auto pb-1 lg:hidden">
-      {config.navigation.items.map((item) => (
-        <a
-          href={item.href}
-          class="whitespace-nowrap rounded-full border border-[color:var(--color-border)] bg-white/70 px-4 py-2 text-sm font-medium text-[color:var(--color-text-muted)]"
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
   </Container>
 </header>

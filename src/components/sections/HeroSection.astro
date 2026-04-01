@@ -1,8 +1,8 @@
 ---
+import type { LandingConfig } from "../../types/landing";
 import Container from "../ui/Container.astro";
 import CTAButton from "../ui/CTAButton.astro";
-import BadgeList from "../ui/BadgeList.astro";
-import type { LandingConfig } from "../../types/landing";
+import AutomationGraph from "../ui/AutomationGraph.astro";
 
 interface Props {
   config: LandingConfig;
@@ -11,47 +11,82 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section id="inicio" class="relative overflow-hidden py-10 sm:py-14 lg:py-18">
-  <Container size="wide">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-center">
-      <div class="max-w-2xl space-y-8">
-        {config.hero.eyebrow && (
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-accent)]">
-            {config.hero.eyebrow}
-          </p>
-        )}
-        <div class="space-y-6">
-          <h1 class="font-heading text-5xl leading-[0.92] text-[color:var(--color-brand)] sm:text-6xl lg:text-7xl">
-            {config.hero.headline}
-          </h1>
-          <p class="max-w-xl text-lg leading-8 text-[color:var(--color-text-muted)]">
-            {config.hero.subheadline}
-          </p>
+<section
+  id="inicio"
+  data-hero
+  class="hero-shell relative overflow-hidden pt-28 sm:pt-32 lg:min-h-screen lg:pt-32"
+>
+  <div class="hero-grid absolute inset-0"></div>
+  <div class="hero-glow absolute left-1/2 top-24 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full blur-3xl"></div>
+
+  <Container size="wide" class="relative flex min-h-[calc(100svh-2rem)] items-center py-14 sm:py-18">
+    <div class="grid w-full gap-14 lg:grid-cols-[minmax(0,0.88fr)_minmax(420px,0.92fr)] lg:items-center">
+      <div class="max-w-2xl">
+        <p
+          data-hero-eyebrow
+          class="text-[11px] font-semibold uppercase tracking-[0.32em] text-[color:var(--color-brand)]"
+        >
+          {config.hero.eyebrow}
+        </p>
+        <h1
+          data-hero-headline
+          class="mt-6 max-w-[12ch] font-heading text-5xl leading-[0.92] tracking-[-0.07em] text-[color:var(--color-text)] sm:text-6xl lg:text-[5.5rem]"
+        >
+          {config.hero.headline}
+        </h1>
+        <p
+          data-hero-copy
+          class="mt-6 max-w-xl text-lg leading-8 text-[color:var(--color-text-muted)]"
+        >
+          {config.hero.subheadline}
+        </p>
+
+        <div data-hero-ctas class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <CTAButton {...config.hero.primaryCta} class="min-w-[11rem]" />
+          <CTAButton {...config.hero.secondaryCta} class="min-w-[11rem]" />
         </div>
-        <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-          <CTAButton {...config.hero.primaryCta} />
-          {config.hero.secondaryCta && <CTAButton {...config.hero.secondaryCta} />}
-        </div>
-        <BadgeList items={config.hero.highlights} />
-        <dl class="grid gap-5 border-t border-[color:var(--color-border)] pt-6 sm:grid-cols-3">
-          {config.hero.metrics.map((metric) => (
-            <div class="space-y-1">
-              <dt class="text-3xl font-semibold text-[color:var(--color-brand)]">{metric.value}</dt>
-              <dd class="text-sm leading-6 text-[color:var(--color-text-muted)]">{metric.label}</dd>
+
+        <ul class="mt-9 flex flex-wrap gap-3">
+          {config.hero.highlights.map((highlight) => (
+            <li
+              data-hero-highlight
+              class="rounded-full border border-[color:var(--color-border)] bg-white/70 px-4 py-2 text-sm text-[color:var(--color-text)]"
+            >
+              {highlight}
+            </li>
+          ))}
+        </ul>
+
+        <dl class="mt-10 grid gap-5 border-t border-[color:var(--color-border)] pt-6 sm:grid-cols-3">
+          {config.hero.stats.map((stat) => (
+            <div data-hero-stat class="space-y-2">
+              <dt class="text-lg font-semibold tracking-[-0.04em] text-[color:var(--color-text)] sm:text-xl">
+                {stat.value}
+              </dt>
+              <dd class="max-w-[18ch] text-sm leading-6 text-[color:var(--color-text-muted)]">
+                {stat.label}
+              </dd>
             </div>
           ))}
         </dl>
       </div>
+
       <div class="relative">
-        <div class="absolute -left-8 top-6 h-32 w-32 rounded-full bg-[color:color-mix(in_srgb,var(--color-highlight)_45%,white)] blur-3xl"></div>
-        <figure class="relative overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-3 shadow-[var(--shadow-medium)]">
-          <img
-            src={config.hero.heroImage.src}
-            alt={config.hero.heroImage.alt}
-            class="aspect-[3/4] w-full rounded-[1.5rem] object-cover sm:aspect-[4/5] lg:aspect-[4/5]"
-            loading="eager"
-          />
-        </figure>
+        <div class="hero-visual-frame relative overflow-hidden rounded-[2rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)]/80 p-4 shadow-[var(--shadow-medium)] backdrop-blur-sm">
+          <div class="mb-6 flex items-center justify-between border-b border-[color:var(--color-border)] pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
+                system flow
+              </p>
+              <p class="mt-2 text-sm text-[color:var(--color-text)]">captura, routing y seguimiento</p>
+            </div>
+            <div class="flex gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--color-accent-soft)]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--color-brand)]"></span>
+            </div>
+          </div>
+          <AutomationGraph />
+        </div>
       </div>
     </div>
   </Container>

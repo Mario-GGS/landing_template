@@ -1,32 +1,106 @@
 ---
+import type { LandingConfig } from "../../types/landing";
 import Container from "../ui/Container.astro";
 import CTAButton from "../ui/CTAButton.astro";
-import type { LandingConfig } from "../../types/landing";
 
 interface Props {
   config: LandingConfig;
 }
 
 const { config } = Astro.props as Props;
+const endpoint = config.contact.form.endpoint ?? "";
+const fieldClass =
+  "mt-2 w-full rounded-[1.15rem] border border-[color:var(--color-border)] bg-white px-4 py-3.5 text-sm text-[color:var(--color-text)] placeholder:text-[color:var(--color-text-muted)] focus:border-[color:var(--color-brand)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--color-brand)_14%,transparent)]";
 ---
 
-<section class="py-8 sm:py-10">
+<section id="contacto" class="pb-20 pt-22 sm:pb-24 sm:pt-26 lg:pb-28 lg:pt-32">
   <Container size="wide">
-    <div class="rounded-[2rem] border border-[color:var(--color-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-brand)_92%,black),color-mix(in_srgb,var(--color-brand)_78%,var(--color-accent)))] px-6 py-10 text-white shadow-[var(--shadow-medium)] sm:px-8 sm:py-12 lg:px-12">
-      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div class="max-w-2xl space-y-4">
-          <p class="text-xs font-semibold uppercase tracking-[0.26em] text-white/70">Siguiente paso</p>
-          <h2 class="font-heading text-4xl leading-none sm:text-5xl">{config.cta.title}</h2>
-          <p class="text-base leading-7 text-white/78 sm:text-lg">{config.cta.description}</p>
+    <div class="relative overflow-hidden rounded-[2.25rem] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(159,232,239,0.45),transparent_36%)]"></div>
+      <div class="relative grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(360px,0.92fr)]">
+        <div data-reveal class="max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[color:var(--color-brand)]">
+            {config.contact.eyebrow}
+          </p>
+          <h2 class="mt-5 max-w-[12ch] font-heading text-4xl leading-[0.95] tracking-[-0.06em] text-[color:var(--color-text)] sm:text-5xl">
+            {config.contact.title}
+          </h2>
+          <p class="mt-5 max-w-xl text-base leading-8 text-[color:var(--color-text-muted)] sm:text-lg">
+            {config.contact.description}
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <CTAButton {...config.contact.primaryCta} class="min-w-[11rem]" />
+            {config.contact.secondaryCta && (
+              <CTAButton {...config.contact.secondaryCta} class="min-w-[11rem]" />
+            )}
+          </div>
+
+          <dl class="mt-10 grid gap-4 sm:grid-cols-3">
+            {config.contact.channels.map((channel) => (
+              <div class="rounded-[1.35rem] border border-[color:var(--color-border)] bg-white/80 px-4 py-4">
+                <dt class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[color:var(--color-text-muted)]">
+                  {channel.label}
+                </dt>
+                <dd class="mt-3 text-sm leading-6 text-[color:var(--color-text)]">
+                  {channel.href ? (
+                    <a href={channel.href} class="hover:text-[color:var(--color-brand)]">
+                      {channel.value}
+                    </a>
+                  ) : (
+                    channel.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div class="flex flex-col items-start gap-3 sm:flex-row lg:flex-col">
-          <CTAButton {...config.cta.primaryCta} class="bg-white text-[color:var(--color-brand)] hover:bg-[color:var(--color-surface)]" />
-          {config.cta.secondaryCta && (
-            <CTAButton
-              {...config.cta.secondaryCta}
-              class="border-white/20 bg-white/8 text-white hover:bg-white/16"
-            />
-          )}
+
+        <div data-reveal class="rounded-[1.8rem] border border-[color:var(--color-border)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-6">
+          <form data-contact-form data-endpoint={endpoint} class="space-y-4">
+            {config.contact.form.fields.map((field) => (
+              <div>
+                <label for={field.name} class="text-sm font-semibold text-[color:var(--color-text)]">
+                  {field.label}
+                </label>
+                {field.type === "textarea" ? (
+                  <textarea
+                    id={field.name}
+                    name={field.name}
+                    rows={5}
+                    required={field.required}
+                    placeholder={field.placeholder}
+                    class={fieldClass}
+                  ></textarea>
+                ) : (
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type}
+                    required={field.required}
+                    placeholder={field.placeholder}
+                    autocomplete={field.autocomplete}
+                    class={fieldClass}
+                  />
+                )}
+              </div>
+            ))}
+
+            <button
+              type="submit"
+              class="inline-flex w-full items-center justify-center rounded-full bg-[color:var(--color-text)] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[color:var(--color-brand-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-brand)]"
+            >
+              {config.contact.form.submitLabel}
+            </button>
+
+            <p data-form-feedback class="text-sm leading-6 text-[color:var(--color-text-muted)]"></p>
+
+            {config.contact.form.disclaimer && (
+              <p class="text-sm leading-6 text-[color:var(--color-text-muted)]">
+                {config.contact.form.disclaimer}
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </div>

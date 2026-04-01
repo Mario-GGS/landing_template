@@ -1,6 +1,6 @@
 ---
-import Container from "../ui/Container.astro";
 import type { LandingConfig } from "../../types/landing";
+import Container from "../ui/Container.astro";
 
 interface Props {
   config: LandingConfig;
@@ -9,34 +9,15 @@ interface Props {
 const { config } = Astro.props as Props;
 ---
 
-<section aria-labelledby="trust-title" class="border-y border-[color:var(--color-border)] bg-white/45 py-7">
-  <Container class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
-    <div class="space-y-3">
-      <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[color:var(--color-accent)]">
-        Confianza operativa
-      </p>
-      <h2 id="trust-title" class="max-w-lg text-xl font-semibold text-[color:var(--color-brand)]">
-        {config.trust.title}
-      </h2>
-    </div>
-    <div class="grid gap-4 sm:grid-cols-3">
-      {config.trust.metrics.map((metric) => (
-        <div class="rounded-3xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-5 py-4">
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[color:var(--color-accent)]">
-            {metric.value}
-          </p>
-          <p class="mt-2 text-sm leading-6 text-[color:var(--color-text-muted)]">{metric.label}</p>
-        </div>
+<section class="border-y border-[color:var(--color-border)] bg-white/50 py-5" data-reveal>
+  <Container size="wide">
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {config.trust.items.map((item) => (
+        <li class="flex items-center gap-3 rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-sm font-medium text-[color:var(--color-text)]">
+          <span class="h-2 w-2 rounded-full bg-[color:var(--color-accent)]"></span>
+          {item}
+        </li>
       ))}
-    </div>
-    <div class="lg:col-span-2">
-      <ul class="flex flex-wrap gap-3">
-        {config.trust.badges.map((badge) => (
-          <li class="rounded-full bg-[color:var(--color-brand)] px-4 py-2 text-sm text-white">
-            {badge}
-          </li>
-        ))}
-      </ul>
-    </div>
+    </ul>
   </Container>
 </section>
